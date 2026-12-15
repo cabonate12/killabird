@@ -123,7 +123,7 @@ function Archive({image}){
  <p>微博正文写到“搞点什么事情”就结束了。第一张配图里的采访稿紧接着说，当时以为这是玩笑。微博正文、采访整理稿和电话录音需要分开核对。</p>
  <p>12 月 10 日的转帖截图显示约 21.6 万赞。截图的拍摄时刻和数字差异的原因待核。点赞不透露读者认同的是哪句话。</p>
  <details><summary>原帖数据与校验</summary><p>{source.text_raw}</p><code>{source.sha256}</code><a download href="./sina-2020.json">下载索引 ↓</a></details>
- </div><div className="origin4">{[['5374713933076324-1.jpg','转帖中的截图'],['4501921559450690-1.jpg','新浪娱乐首张配图']].map(([file,t])=><button key={file} onClick={()=>image([file,t])}><img alt={t} src={'./'+file}/>{t} ↗</button>)}</div></div>
+ </div><div className="origin4">{[['5374713933076324-1.jpg','转帖中的截图'],['4501921559450690-1.jpg','新浪娱乐首张配图']].map(([file,t])=><button key={file} onClick={()=>image([file,t])}><img loading="lazy" decoding="async" alt={t} src={'./'+file}/>{t} ↗</button>)}</div></div>
 }
 function Film({seek}){
  return <div className="film4"><video controls playsInline preload="metadata" src="./conclusions.mp4" aria-label="两分钟事件回放"/>

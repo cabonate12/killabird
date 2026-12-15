@@ -428,6 +428,7 @@
 .lastPair article:nth-child(2)>a,.lastPair article:nth-child(2)>small{grid-area:2/2;justify-self:start}
 .lastPair article:nth-child(2)>small{justify-self:end}
 #skyline{background:#b7daef url(/soaring.png) 86% 33%/cover no-repeat;min-height:100svh;display:flex;align-items:center;color:#06285b;isolation:isolate;position:relative;padding:12svh 8vw 6svh}
+#skyline:not([data-visible]),#skyline:not([data-visible]):before{background-image:none}
 #skyline>div{width:100%}
 #skyline p{font:530 clamp(18px,1.55vw,27px)/1.85 var(--serif5);margin:.55em 0}
 #skyline h2{font:660 clamp(30px,3vw,64px)/1.56 var(--serif5);margin:4vh 0 0}

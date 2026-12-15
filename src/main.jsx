@@ -35,7 +35,7 @@ function Details({x,go,openImage}){
  return <article className="detail">
  <div className="line"><span className="source" style={{color:'#a2f6dc'}}>{date(x.minute)}　{getTitle(x)}</span><button className="plain" onClick={()=>go(x)}><Focus/> 定位</button></div>
  <InfoLine x={x}/><p><LinkedText x={x}/></p><Reading x={x} go={go}/>
- {picture&&<button className="evidence" onClick={()=>openImage(picture)}><img src={'./'+picture[0]} alt={picture[1]}/><span>{picture[1]} <ZoomIn/></span></button>}
+ {picture&&<button className="evidence" onClick={()=>openImage(picture)}><img loading="lazy" decoding="async" src={'./'+picture[0]} alt={picture[1]}/><span>{picture[1]} <ZoomIn/></span></button>}
  {parent&&<><h4>{x.via==='所属评论串'?'同一评论串的主评':'上级记录'}</h4><Compact x={parent} click={go}/></>}
  {replies.length>0&&<><h4>收录的下级记录 · {replies.length}</h4><div className="scrollList">{replies.map(v=><Compact key={v.id} x={v} click={go}/>)}</div></>}
  <AccountInfo x={x}/>
@@ -77,7 +77,7 @@ function Story({seek,openImage}){
  return <section id="story"><div className="kicker">证据阅读　/　0{n+1} — 03</div>
  <div className="storyHead"><h2>{title}</h2><Select value={n} set={v=>N(+v)} items={[[0,'合照'],[1,'拼图'],[2,'评论串']]} description="选择证据"/></div>
  <div className="spread"><div className="figure">
- {file?<button onClick={()=>openImage([file,cap])}><img alt={cap} src={'./'+file}/><small>{cap} <ZoomIn/></small></button>:stages.slice(0,2).map(([id,t])=><blockquote key={id}><small>{t}　{byId.get(id).time}</small>{textOf(byId.get(id))}</blockquote>)}
+ {file?<button onClick={()=>openImage([file,cap])}><img loading="lazy" decoding="async" alt={cap} src={'./'+file}/><small>{cap} <ZoomIn/></small></button>:stages.slice(0,2).map(([id,t])=><blockquote key={id}><small>{t}　{byId.get(id).time}</small>{textOf(byId.get(id))}</blockquote>)}
  </div><div><p>{intro}</p>{stages.map(([id,h,d])=>{const x=byId.get(id);return <button className="step" key={id} onClick={()=>seek(x)}><time>{x.time} <ArrowUpRight/></time><div><b>{h}</b><p>{d}</p></div></button>})}</div></div></section>
 }
 function Index({seek,detail}){
@@ -188,7 +188,7 @@ function Study({limit,x,m,source,scene,tab,switchTab,view,go,focus,detail,image,
  {view==='replay'&&x.role==='call'&&<button className="major" onClick={()=>selectCall(x)}>追踪这条号召 <ArrowRight/></button>}
  {view==='track'&&x!==call&&<button className="back" onClick={()=>focus(call)}>↑ 回到号召原文</button>}
  {detailLinks}
- {photo&&<button className="thumb" onClick={()=>image(photo)}><img src={'./'+photo[0]} alt={photo[1]}/><span>{photo[1]} <ZoomIn/></span></button>}
+ {photo&&<button className="thumb" onClick={()=>image(photo)}><img loading="lazy" decoding="async" src={'./'+photo[0]} alt={photo[1]}/><span>{photo[1]} <ZoomIn/></span></button>}
  {(x===primary||x.id==='6b1faafa0000000034004665')&&<div className="waypoints">{(x===primary?stepsNear:springSteps).map(([id,t])=><button key={id} onClick={()=>go(byId.get(id))}><time>{byId.get(id).time}</time>{t}<ArrowUpRight/></button>)}</div>}
  {parent&&<><h4>{x.via==='所属评论串'?'所在评论串':'上级发言'}</h4><Item r={parent} go={go}/></>}
  </>:<p className="muted">本分钟没有符合筛选的发言</p>)}
@@ -199,7 +199,7 @@ function Study({limit,x,m,source,scene,tab,switchTab,view,go,focus,detail,image,
  {block==='later'&&<><h3>同图与同文</h3>{count(scene.shared)}
  {root===primary&&<div className="note3">评论附图与 34 分 29 秒后天猫话题帖的第二张图完全相同。</div>}
  {scene.links.map(g=><section className="reuse" key={g.sha}><button onClick={()=>inspect(g)}>{g.type==='image'?'同图':'同文'} · {g.ids.length} 条 <ArrowUpRight/></button>
- {g.file&&<button className="thumb" onClick={()=>image([g.file,'原附件 · '+g.sha.slice(0,12)])}><img src={'./'+g.file} alt="同图附件"/></button>}
+ {g.file&&<button className="thumb" onClick={()=>image([g.file,'原附件 · '+g.sha.slice(0,12)])}><img loading="lazy" decoding="async" src={'./'+g.file} alt="同图附件"/></button>}
  {g.ids.map(i=><Item key={i} r={byId.get(i)} go={focus} chosen={x?.id===i}/>)}</section>)}
  {!scene.links.length&&<p className="muted">未找到相同附件或文案</p>}</>}
  {block==='site'&&<><h3>{scene.siteTitle}</h3>{root===primary&&<div className="note3">地点取自发帖者 18:04:15 的回复「天🐱」。</div>}<h4>前后 30 分钟</h4>{count(scene.site)}{list(scene.site,focus)}</>}

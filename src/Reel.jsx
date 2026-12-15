@@ -1,6 +1,6 @@
 import React,{useState,useRef,useEffect} from 'react'
 import {Pause,Play,RotateCcw,ChevronLeft,ChevronRight,Camera,Download,ArrowDown,ZoomIn,X} from 'lucide-react'
-import {at,render,ready,scenes as fullScenes,cuts,length,position,evidenceFor} from './reels'
+import {at,render,ready,loadThumb,scenes as fullScenes,cuts,length,position,evidenceFor} from './reels'
 import {rows} from './model'
 import './reel.css'
 
@@ -42,7 +42,7 @@ export function Reel({data=false,seek}){
   obs.observe(root.current)
   const resize=()=>layout(innerWidth>innerHeight&&(innerWidth>780||innerHeight<=570))
   resize();window.addEventListener('resize',resize)
-  ready().then(()=>load(true))
+  ready().catch(()=>{}).then(()=>load(true))
   return()=>{obs.disconnect();window.removeEventListener('resize',resize)}
  },[])
  useEffect(()=>{
@@ -70,9 +70,19 @@ export function Reel({data=false,seek}){
   id=requestAnimationFrame(step)
   return()=>cancelAnimationFrame(id)
  },[seconds,speed,playing,shown,loaded])
+ const [revision,repaint]=useState(0)
+ const frameId=files[0]?.id??s.id
+ useEffect(()=>{
+  if(!shown)return
+  let active=true
+  loadThumb(frameId)?.then(()=>{if(active)repaint(n=>n+1)})
+  const next=scenes[scenes.indexOf(s)+1]
+  if(next)loadThumb(next.id)
+  return ()=>{active=false}
+ },[shown,frameId,scenes,s])
  // While a title card is stationary, only the transport needs to animate.
  const paintTime=['opening','findings','closing'].includes(s.id)?s.t:time
- useEffect(()=>{if(loaded)render(canvas.current,data,paintTime,wide,!playing,false,short)},[paintTime,loaded,wide,playing,short])
+ useEffect(()=>{if(loaded)render(canvas.current,data,paintTime,wide,!playing,false,short)},[paintTime,loaded,wide,playing,short,revision])
  function save(){
   run(false)
   const pic=document.createElement('canvas'),a=document.createElement('a')

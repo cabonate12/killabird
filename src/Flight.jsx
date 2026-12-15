@@ -177,8 +177,8 @@ function Transcript({detail,image,exhibit,close}){
  <details><summary>天猫要官宣许飞，大家什么时候就能知道？</summary><p>12 月 14 日凌晨就能知道。小红书上的粉丝日程发布于 00:00:30，最后更新于 00:02:37。00:03:27，许飞超话也写明天猫中午 12 点官宣。</p>
  <p>左图是凌晨微博的原配图。具体时间写在正文里，右图是上午 9 点流传的正文截图。</p>
  <div style={{display:'flex',alignItems:'flex-start',gap:12}}>
- <button style={{width:'45%'}} onClick={()=>image(["tmall-fan.jpg","00:03 许飞超话原配图"])}><img src="./tmall-fan.jpg" alt="许飞商务官宣原配图" style={{width:"100%"}}/></button>
- <button style={{width:'45%'}} onClick={()=>image(["tmall-schedule.jpg","上午 9 点微博配图中的凌晨日程"])}><img src="./tmall-schedule.jpg" alt="点开看上午 9 点微博转贴的超话日程截图" style={{maxWidth:"100%",maxHeight:320}}/></button></div>
+ <button style={{width:'45%'}} onClick={()=>image(["tmall-fan.jpg","00:03 许飞超话原配图"])}><img loading="lazy" decoding="async" src="./tmall-fan.jpg" alt="许飞商务官宣原配图" style={{width:"100%"}}/></button>
+ <button style={{width:'45%'}} onClick={()=>image(["tmall-schedule.jpg","上午 9 点微博配图中的凌晨日程"])}><img loading="lazy" decoding="async" src="./tmall-schedule.jpg" alt="点开看上午 9 点微博转贴的超话日程截图" style={{maxWidth:"100%",maxHeight:320}}/></button></div>
  <p><a href={link("5375950747074960")} {...ext}>09:00 有人把这份日程截图发到微博 ↗</a>。10:09 抖音也有人预告。11:12 和 11:40，两个万粉账号先后发出包含许飞与邱晨合照的拼图。12:00 天猫正式官宣，13:01 猫天天才发布预热视频。</p><p>预告在两篇拼图帖之前已经公开流传。仅凭时间先后，无法确定两位作者何时知情、为何发帖。</p>
  <p><a href="https://www.xiaohongshu.com/explore/6b1ec11e000000002a004d33" {...ext}>小红书日程 ↗</a>　<a href={link('5375815718273340')} {...ext}>微博日程 ↗</a>　<a href="https://www.douyin.com/video/7718976097140759258" {...ext}>抖音预告 ↗</a>　<a href={link('5375996041102577')} {...ext}>天猫官宣 ↗</a></p></details>
  <details><summary>春晚探班帖下的高赞评论</summary>
@@ -190,16 +190,16 @@ function Transcript({detail,image,exhibit,close}){
  {['5375997600073479','5376070616615828'].map((id,i)=><Excerpt key={id} detail={detail} line={[id,['5,628 赞','1,157 赞'][i],rec(id).text]}/>)}
  <a href="./comment-likes.json" download>核对点赞记录 ↓</a></details>
  <details><summary>天猫评论区 · 两条带图质疑</summary>
- {['6b1fb3530000000030002f6f','6b1fd8e6000000003401969d'].map(id=><div key={id}><Excerpt detail={detail} line={[id,'小红书',rec(id).text]}/><button onClick={()=>image([id+'.webp','天猫评论配图'])}><img style={{maxWidth:'100%',maxHeight:180}} src={'./'+id+'.webp'} alt="查看该条评论的原始配图"/></button></div>)}</details>
+ {['6b1fb3530000000030002f6f','6b1fd8e6000000003401969d'].map(id=><div key={id}><Excerpt detail={detail} line={[id,'小红书',rec(id).text]}/><button onClick={()=>image([id+'.webp','天猫评论配图'])}><img loading="lazy" decoding="async" style={{maxWidth:'100%',maxHeight:180}} src={'./'+id+'.webp'} alt="查看该条评论的原始配图"/></button></div>)}</details>
  {lanesOrder.map(k=><details key={k}><summary>{['厉娜凡士林商务催官宣','质疑许飞不爱国','许飞 × 天猫 · 合作质疑','质疑厉娜不爱国','微博公开讨论基线'][k]} · {shortLanes[k].length} 条</summary>
  {shortLanes[k].map(({id})=>{const r=k===4?sources[id]:rec(id)||sources[id];return <Excerpt key={id} detail={detail} line={[id,k===4?r.kind+' · '+r.tone+(r.followers>=1000?' · V '+num(r.followers)+' 粉丝':''):sources[id]?.kind||r.kind||'微博',r.text.split('//@')[0].trim()||r.text]}/>})}</details>)}</details>
  {stories.map(([k,title,intro,note,lines,media],i)=> <article key={k} className="story5">
  <div><div className="chapter5">{k}</div><h2>{title}</h2><p>{k==="截图"&&<b className="view5">我的判断　</b>}{intro}</p>
- {i===0&&<button className="letter8" onClick={()=>{image(["singer.png","许飞本人回应"])}}><img src="./singer.png" alt="许飞回应原帖"/></button>}
- {media&&<div className="prints5">{media.map(([f,t])=><button key={f} onClick={()=>image([f,t])}><img src={'./'+f} alt={t}/>{t} ↗</button>)}</div>}
+ {i===0&&<button className="letter8" onClick={()=>{image(["singer.png","许飞本人回应"])}}><img loading="lazy" decoding="async" src="./singer.png" alt="许飞回应原帖"/></button>}
+ {media&&<div className="prints5">{media.map(([f,t])=><button key={f} onClick={()=>image([f,t])}><img loading="lazy" decoding="async" src={'./'+f} alt={t}/>{t} ↗</button>)}</div>}
  </div>
  <div className="sources5">{lines.map(l=><Excerpt key={l[0]} line={l} detail={detail}/>)}
- {k==="截图"&&[2,3,5].map(j=><button key={j} className="excerpt5 clipping5" onClick={()=>image([gallery[j].file,gallery[j].title])}><img src={'./'+gallery[j].file} alt={gallery[j].title}/><span>载图微博　{gallery[j].time}　↗</span><strong>{gallery[j].text}</strong></button>)}
+ {k==="截图"&&[2,3,5].map(j=><button key={j} className="excerpt5 clipping5" onClick={()=>image([gallery[j].file,gallery[j].title])}><img loading="lazy" decoding="async" src={'./'+gallery[j].file} alt={gallery[j].title}/><span>载图微博　{gallery[j].time}　↗</span><strong>{gallery[j].text}</strong></button>)}
  {k==="反向质疑"&&<a className="excerpt5" href={link("5376163377840433")} {...ext}><span>12/14 23:04　微博 ↗</span><strong>“厉娜两任经纪人发表过多次zzlc不正常的话怎么没人查查啊”</strong></a>}
  {i===last&&<><a className="excerpt5" href={link("5376164350659664")} {...ext}><span>12/14 23:08　个人微博 ↗</span><strong>“谁先开始的粉圈互撕 谁先开始冲商务的？”</strong></a><Ratio exhibit={exhibit}/></>}
  <p className="note5">{note}</p></div></article>)}
@@ -218,6 +218,16 @@ function Methods(){
  </div></div></section>
 }
 function Finale({image}){
+ const sky=useRef(null)
+ useEffect(()=>{
+  const observer=new IntersectionObserver(([entry])=>{
+   if(!entry.isIntersecting)return
+   entry.target.dataset.visible=''
+   observer.disconnect()
+  },{rootMargin:'1400px 0px'})
+  observer.observe(sky.current)
+  return ()=>observer.disconnect()
+ },[])
  return <>
  <section className="flight why5" id="why"><div className="page5">
  <div className="folio"><span>关于本网页的作者</span><a href="#answer">写在最后 ↓</a></div>
@@ -237,7 +247,7 @@ function Finale({image}){
  <div className="lastPair">
  <article>
  <p>2020 年，厉娜回忆《王牌》重聚那天的事。她像蜂鸟一样疯狂地扇动翅膀，许飞就这样被钉在了“搞事情”的耻辱柱上。<br/>当时有 20 万人点赞。</p>
- <button onClick={()=>image(['entertainment-2020.png','新浪娱乐 · 2020 年 5 月 7 日原帖'])}><img src="./entertainment-2020.png" alt="新浪娱乐转述厉娜回忆《王牌》重聚，微博显示 20.7 万赞"/></button>
+ <button onClick={()=>image(['entertainment-2020.png','新浪娱乐 · 2020 年 5 月 7 日原帖'])}><img loading="lazy" decoding="async" src="./entertainment-2020.png" alt="新浪娱乐转述厉娜回忆《王牌》重聚，微博显示 20.7 万赞"/></button>
  <a href={link(review.sina.id)} {...ext}>2020.05.07　新浪娱乐原帖 ↗</a>
  </article>
  </div>
@@ -246,7 +256,7 @@ function Finale({image}){
  <p>到了今天，竟还有人拿她当年因网暴而离开的事，倒打一耙。</p>
  <blockquote>“疫情来了，许飞润到加拿大求自由。”</blockquote>
  <details><summary>12 月 14 日 22:56:05　<span>原文截图</span></summary>
- <img src="./proofs/5376161149358436.png" alt={rec('5376161149358436').text}/>
+ <img loading="lazy" decoding="async" src="./proofs/5376161149358436.png" alt={rec('5376161149358436').text}/>
  <div><a href={link('5376161149358436')} {...ext}>微博原帖 ↗</a><a href="https://www.sina.cn/news/detail/5376161149358436.html" {...ext}>新浪页面 ↗</a><a href="./proofs/5376161149358436.png" download>保存截图 ↓</a></div>
  </details>
  <p className="repeat16">更让人脊背发凉的是，她们又想重演当年的故事。<br/>她们甚至想让许飞再也回不来。</p></aside>
@@ -256,7 +266,7 @@ function Finale({image}){
  <h2>但这一次，不一样了。</h2>
  <p className="audience16" title="作者以微博点赞数作比喻，未统计独立观众人数">50 万个观众站在了许飞身前。</p>
  <figure>
- <button onClick={()=>image(['singer-evening.png','许飞 · 12 月 14 日 20:44 微博原帖'])}><img src="./singer-evening.png" alt={singer.text}/></button>
+ <button onClick={()=>image(['singer-evening.png','许飞 · 12 月 14 日 20:44 微博原帖'])}><img loading="lazy" decoding="async" src="./singer-evening.png" alt={singer.text}/></button>
  <figcaption><a href={link(singer.id)} {...ext}>12 月 14 日 20:44　许飞微博 ↗</a></figcaption>
  </figure>
  <div className="author16">
@@ -264,7 +274,7 @@ function Finale({image}){
  <p>节目一集集看下去，旧采访一段段翻出来。<br/>这一次，观众开始用自己的眼睛来观赏许飞。</p>
  <p>在遮天蔽日的谣言和谎言中，<br/>越来越多的人看清了这个<br/>拧巴而细腻，莽撞却至诚，<br/>从内向外发光的许飞。</p>
  </div></div></section>
- <section id="skyline"  className="flight flight12" aria-label="写给许飞">
+ <section id="skyline" ref={sky} className="flight flight12" aria-label="写给许飞">
  <div><p>这场鸿门宴，许飞躲过去了。</p><p>她凭自己的才华越飞越高。<br/>越来越多的人在看她，听她唱歌。</p>
  <h2 className="endline5">这回，你们再也别想轻易地<span>杀死这只歌唱的飞鸟。</span></h2></div>
  </section></>

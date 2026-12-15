@@ -47,7 +47,7 @@ export function Reasoning({detail,image}){
  <div key={i} className="logic-body">
  <div className="logic-source">
  {file&&<button className="logic-photo" onClick={()=>image([file,caption])}>{i===0?<span className="logic-pair">
- {['原微博截图','放大加字后'].map(label=><span key={label}><img alt={label} src={'./'+file}/><b>{label}</b></span>)}
+ {['原微博截图','放大加字后'].map(label=><span key={label}><img loading="lazy" decoding="async" alt={label} src={'./'+file}/><b>{label}</b></span>)}
  </span>:<img loading="lazy" alt={caption} src={'./'+file}/>}<small>{caption} ↗</small></button>}
  <div>{quotes.map(([id,line])=>{
  const r=byId.get(id)

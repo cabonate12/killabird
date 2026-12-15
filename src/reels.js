@@ -3,8 +3,6 @@ import likeCounts from './likeCounts.json'
 import labels from './labels.json'
 import extra from './brandExtra.json'
 import selected from './selected.json'
-import artSource from '../public/flight.webp?inline'
-import letterSource from '../public/singer.png?inline'
 import {rows,byId,review,accounts,analysis,platforms,big} from './model'
 
 // Seconds in the film, source record, headline, context, verbatim excerpt, reading.
@@ -141,8 +139,8 @@ export const cuts=[titleCard,
  }),
  {...titleCard,id:'closing',t:56,r:script.at(-1).r}]
 export const at=(data,t,short=false)=>(data?frames:short?cuts:scenes).findLast(s=>s.t<=t)
-const art=new Image(),letter=new Image()
-art.src=artSource;letter.src=letterSource
+const art=new Image()
+art.src=globalThis.birdImages?.['flight.webp']||'./flight.webp'
 const photos={
  '5376089979356749':'5376089979356749-3.jpg',
  '5376143155794362':'5376143155794362-2.jpg',
@@ -171,13 +169,23 @@ export function evidenceFor(data,t,short=false){
  return list
 }
 const images={...Object.fromEntries(Object.entries(proofs).map(([id,p])=>[id,p.file])),...photos}
-const thumbs=new Map()
-const loaded=Promise.all(Object.entries(images).map(async ([id,file])=>{
- const img=new Image()
- img.src=globalThis.birdImages?.[file]||'./'+file
- try {await img.decode();thumbs.set(id,img)} catch { /* Keep the full text width when unavailable. */ }
-}))
-export const ready=()=>Promise.all([loaded,art.decode(),letter.decode(),document.fonts.load('650 34px SongBird')])
+const thumbs=new Map(),pending=new Map()
+export function loadThumb(id){
+ const file=images[id]
+ if(!file||thumbs.has(id))return
+ if(!pending.has(id)){
+  const img=new Image()
+  img.src=globalThis.birdImages?.[file]||'./'+file
+  pending.set(id,img.decode().then(()=>{thumbs.set(id,img)})
+   .catch(()=>{}).finally(()=>pending.delete(id)))
+ }
+ return pending.get(id)
+}
+// Only the offline film export needs every frame before it starts.
+export const ready=()=>Promise.all([
+ art.decode(),document.fonts.load('650 34px SongBird'),
+ ...(globalThis.birdImages?Object.keys(images).map(loadThumb):[])
+])
 const ink='#fff1cf',light='#dce8ff',rose='#ff9281',gold='#ffda85',aqua='#6de5ff'
 const sans='system-ui,"PingFang SC",sans-serif',song='SongBird,serif',numbers='Georgia,serif'
 const dates=s=>s>=86400?'12 月 15 日':'12 月 14 日'
@@ -328,7 +336,7 @@ export function render(canvas,data,t,wide=false,still=false,includeZero=false,sh
  const {s,i,time,idx}=position(data,t,short),a=stats[idx],rel=t-s.t
  const pad=wide?76:35,R=W-pad,span=R-pad
  c.setTransform(2,0,0,2,0,0);c.fillStyle='#072b99';c.fillRect(0,0,W,H)
- c.drawImage(art,0,0,797,941,0,0,W,H)
+ if(art.naturalWidth)c.drawImage(art,0,0,797,941,0,0,W,H)
  function line(text,x,y,size,col=ink,weight=590,font=song,width=span,gap=1.48,align='left'){
   c.textAlign=align;c.font=weight+' '+size+'px '+font;c.fillStyle=col
   let l=''
@@ -349,7 +357,7 @@ export function render(canvas,data,t,wide=false,still=false,includeZero=false,sh
  }
  function landscape(y){
   const h=H-y,w=h*1.025
-  c.drawImage(art,732,20,940,921,W-w,y,w,h)
+  if(art.naturalWidth)c.drawImage(art,732,20,940,921,W-w,y,w,h)
  }
  const palette=['#ff7069','#49edb2',gold,'#d6b4ff']
  const evidence=evidenceFor(data,t,short)[0]
@@ -411,7 +419,7 @@ export function render(canvas,data,t,wide=false,still=false,includeZero=false,sh
  }
  if(short&&!data&&['opening','closing','findings'].includes(s.id)){
   const takeaway=s.id==='findings'
-  c.drawImage(art,732,20,940,921,W-(wide?630:530),H-(wide?616:520),wide?630:530,wide?616:520)
+  if(art.naturalWidth)c.drawImage(art,732,20,940,921,W-(wide?630:530),H-(wide?616:520),wide?630:530,wide?616:520)
   const block=takeaway?['有人号召把合照发到许飞评论区，','又有人指明去天猫。','次日，后援会否认粉丝造谣。']:['厉娜超话里的公开动员','针对许飞的政治构陷与网暴']
   line(takeaway?'数据结论':'2026 / 12 / 14 — 15',pad,190,wide?27:22,gold,620,sans)
   for(const [index,str] of block.entries()){

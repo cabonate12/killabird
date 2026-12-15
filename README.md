@@ -9,7 +9,7 @@
 - [主时间线](public/records.csv)与[记录数据](public/events.json)按平台记录去重。账号编号仅用于本项目，不跨平台合并。
 - [采集范围](public/coverage.json)、[调用统计](public/methodCounts.json)、[分类依据](public/decisions.json)和[历史发言统计](public/cohort-totals.json)说明样本范围和分类口径。
 - [发言关系](public/relations.json)、[截图与复本](public/proofs/)和[编辑记录](public/versions/)可用于复核。部分材料为网友转载，部分由接口记录重新排版，页面分别标注。
-- 原始接口响应、登录资料和研究缓存不随仓库发布。请勿利用公开记录骚扰发言者。
+- [脱敏采集档案](archive/)包含 3,206 个接口请求的记录及 278 份补充来源。运行 `python3 archive/verify.py` 可核对主样本与来源。原始回包、登录资料和私有研究缓存保留在本地。请勿利用公开记录骚扰发言者。
 
 ## 本地运行
 

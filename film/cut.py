@@ -13,6 +13,7 @@ with sync_playwright() as p,tempfile.TemporaryDirectory(dir=base) as tmp:
  doc.write_text('<base href="../public/"><style>@font-face{font-family:SongBird;src:url(song.woff2);font-weight:200 900}</style><canvas></canvas>')
  pg.goto(doc.as_uri())
  names=set(re.findall(r"'[0-9a-f]{16,24}':'([^']+)'",Path('src/reels.js').read_text().split('const photos={')[1].split('}')[0]))
+ names.add('flight.webp')
  names.update(x['file'] for x in json.loads(Path('src/frameProofs.json').read_text()).values())
  pg.evaluate('images=>window.birdImages=images',{name:'data:'+mimetypes.guess_type(name)[0]+';base64,'+base64.b64encode((base/'public'/name).read_bytes()).decode() for name in names})
  pg.add_script_tag(content=js)

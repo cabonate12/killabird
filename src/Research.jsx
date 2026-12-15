@@ -27,9 +27,9 @@ function Trail({seek}){
  <div className="evidence4">
  <h3>{['同一个人，两个根帖','谁在引文外点名？','“站厉娜”要连着上文读','大号发帖前已有提及'][index]}</h3>
  <p>{s.intro}</p>
- {imgs&&<div className="compare4">{[['0918.jpg','09:18 · 夜景'],['5375991044379785-1.jpg','11:40 · 拼图'],['group.jpg','14:29 · 日景']].map(([f,c])=><a key={f} href={'./'+f} target="_blank" rel="noreferrer"><img src={'./'+f} alt={c}/>{c} ↗</a>)}</div>}
+ {imgs&&<div className="compare4">{[['0918.jpg','09:18 · 夜景'],['5375991044379785-1.jpg','11:40 · 拼图'],['group.jpg','14:29 · 日景']].map(([f,c])=><a key={f} href={'./'+f} target="_blank" rel="noreferrer"><img loading="lazy" decoding="async" src={'./'+f} alt={c}/>{c} ↗</a>)}</div>}
  {imgs&&<p>夜景照出现在 11:12、11:40 的拼图上部。17:57 号召铺的是日景照。相同画面无法确定传递路径。</p>}
- {!imgs&&a.length>0&&<div className="compare4">{a.map((f,i)=><a key={f} href={'./'+f} target="_blank" rel="noreferrer"><img src={'./'+f} alt={'附件 '+(i+1)}/>原图 {i+1} ↗</a>)}</div>}
+ {!imgs&&a.length>0&&<div className="compare4">{a.map((f,i)=><a key={f} href={'./'+f} target="_blank" rel="noreferrer"><img loading="lazy" decoding="async" src={'./'+f} alt={'附件 '+(i+1)}/>原图 {i+1} ↗</a>)}</div>}
  <div className="pointer4"><b>{x.time}　{x.author}</b><p>{x.note}</p>
  <code>记录　{x.id}<br/>所属微博　{x.root}<br/>直接上级　{x.parent||'未单列'}<br/>SHA-256　{x.sha.slice(0,18)}…</code>
  {byId.has(x.id)?<button onClick={()=>seek(byId.get(x.id))}>{x.id==='5375957252702964'?'核对编辑史':'回放原文'} ↗</button>:<a target="_blank" rel="noreferrer" href={'https://m.weibo.cn/detail/'+(x.id===x.root||!['5376051858378567','5376052182124560','5375835079181185'].includes(x.id)?x.id:x.root)}>微博原载体 ↗</a>}</div>
@@ -101,7 +101,7 @@ function Compare({seek}){
  <div className="tree4">{review.compare.map((x,i)=><button key={x.id} aria-pressed={ix===i} onClick={()=>pick(i)}><time>{x.time}</time><span>{x.label}</span></button>)}</div>
  <p>已查样本未发现许飞本人或后援会发布上述指控。不能把对经纪人的影射直接归为针对厉娜本人的指控。</p>
  </div><div><h3>{entry.label}</h3><p>{entry.note}</p>
- <div className="compare4">{entry.images.map((m,i)=><a href={'./'+m.file} target="_blank" rel="noreferrer" key={m.file}><img src={'./'+m.file} alt={entry.label}/>附件 {i+1} ↗</a>)}</div>
+ <div className="compare4">{entry.images.map((m,i)=><a href={'./'+m.file} target="_blank" rel="noreferrer" key={m.file}><img loading="lazy" decoding="async" src={'./'+m.file} alt={entry.label}/>附件 {i+1} ↗</a>)}</div>
  <a href={'https://m.weibo.cn/detail/'+entry.id} target="_blank" rel="noreferrer">{entry.time} · 微博载体 ↗</a>
  <p>12 月 14 日春晚视频下，第二条是对第一条的直接回复。</p>
  {['6b1fdeba0000000034016bc0','6b1fdfa6000000002c02412b'].map(i=><Row key={i} r={byId.get(i)} seek={seek}/>)}
