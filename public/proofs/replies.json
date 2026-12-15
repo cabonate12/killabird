@@ -1,0 +1,21 @@
+{
+  "5376009101640187": {
+    "url": "https://m.weibo.cn/detail/5376009101640187",
+    "file": "proofs/5376009101640187.png",
+    "type": "微博原页截图",
+    "sha256": "014ace0f92ccbcf5e45c87a4adc7a6a7523856a74a6f81ae8560e655812ea25f"
+  },
+  "5376170729671931": {
+    "url": "https://m.weibo.cn/detail/5376170729671931",
+    "file": "proofs/5376170729671931.png",
+    "type": "微博原页截图",
+    "sha256": "c90e39bf2bb8a0d74ee66618c80a6cddf3a794dbec8f9b9103fee6322c7842ba"
+  },
+  "5376356763569130": {
+    "url": "https://m.weibo.cn/detail/5376356763569130",
+    "file": "proofs/5376356763569130.png",
+    "type": "原始记录复本",
+    "sha256": "c39c144a0a4f6871829055ecc4e59f217e3bc89e4105a609d1e11d9b61919873",
+    "sourceSha256": "8e18381021c5ec55d989cbfdee588ecb16066c9174802f93e0293c06fb6ab31f"
+  }
+}

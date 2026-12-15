@@ -1,0 +1,11 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<title>杀死一只歌唱的飞鸟 · 短片预览</title>
+<style>
+*{box-sizing:border-box}body{color:#fff1cf;background:#061951;font-family:system-ui;margin:0;text-align:center}main{display:grid;place-items:center;gap:12px;min-height:100svh;align-content:center}nav{display:flex;align-items:center;justify-content:center;gap:25px}button,a{padding:8px 0;border:0;font:500 15px system-ui;background:none;color:inherit;cursor:pointer;text-decoration:none}button[aria-pressed=true]{color:#ffe19b;border-bottom:2px solid currentColor}video{width:min(100vw,calc((100svh - 80px)*9/16));aspect-ratio:9/16;display:block;background:#082a92}
+</style>
+<main><nav><button aria-pressed="true">30 秒</button><button aria-pressed="false">2 分钟</button><a download href="./highlights.mp4">保存 ↓</a><a href="./#chapters">看网页 ↗</a></nav>
+<video controls playsinline preload="auto" poster="./findings.png" src="./highlights.mp4?v=1215d"></video></main>
+<script>
+const video=document.querySelector('video'),buttons=[...document.querySelectorAll('button')],save=document.querySelector('[download]')
+buttons.forEach((el,i)=>el.onclick=()=>{buttons.forEach(b=>b.setAttribute('aria-pressed',b===el));video.pause();save.href=i?'./conclusions.mp4':'./highlights.mp4';video.src=save.href+'?v=1215d';video.play().catch(e=>{if(e.name!=='AbortError'&&e.name!=='NotAllowedError')console.error(e)})})
+</script></html>

@@ -1,0 +1,63 @@
+#gallery{min-height:100svh;display:grid;align-items:center;scroll-snap-align:start;background:#faf5e5;color:#112961}
+.album-inner{width:min(88vw,1080px);margin:auto;padding:4svh 0}
+.album header,.album nav,.album footer,.album figcaption,.album-links,.album footer button{display:flex;align-items:center;gap:1em}
+.album header,.album footer{justify-content:space-between}
+.album input{border:0;background:none;border-bottom:1px solid #19347277;border-radius:0;padding:.6em 0;width:17em;color:inherit;font-size:16px}
+.album input::placeholder{color:#52628a}
+.album nav{margin:1.6svh 0 2.6svh;border-bottom:1px solid #b2b4ac;gap:2em}
+.album nav button,.album figcaption button{padding:10px 0;border-bottom:3px solid transparent;color:#556281}
+.album button[aria-pressed=true]{color:#123a9a;border-color:currentColor;font-weight:700}
+.album-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.5svh 2vw}
+.album-card{text-align:left;display:flex;flex-direction:column;gap:.35em}
+.album-print,.album-zoom{background:#e8e2d3;position:relative;overflow:hidden;width:100%;display:grid;place-items:center}
+.album-print{height:clamp(115px,19svh,224px)}
+.album-print img,.album-zoom img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.album-print img{object-fit:cover;object-position:top;transition:transform .25s}
+.album-card:hover img{transform:scale(1.04)}
+.album-print q{font:650 19px/1.6 var(--serif5);padding:14px;color:#ffeac4}
+.album-print:has(q){background:#14367e}
+.album-card small,.album-info small,.album time{color:#8c392a;font-size:14px;margin-top:.35em}
+.album-card strong{font:660 clamp(16px,1.45vw,21px)/1.4 var(--serif5)}
+.album footer{margin-top:2.4svh;padding:8px 0 0;border-top:1px solid #b2b4ac;color:inherit;font-size:15px}
+.album footer button,.album-info>button:first-child{padding:10px 0}
+.album button:disabled{opacity:.4}
+.album-reader{display:grid;grid-template-columns:1fr 1fr;gap:4vw;min-height:55svh}
+.album-reader figure{margin:0;min-width:0}
+.album-info small,.album-row time{display:block;margin-bottom:.6em}
+.album-info p,.album-info blockquote{font-size:16px;line-height:1.7;margin:.6em 0}
+.album-info blockquote{color:#89331f}
+.album-row{display:block;text-align:left;width:100%;padding:.45em 0;border-top:1px solid #23326933}
+.album-row strong{font-weight:500;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;word-break:break-word}
+.album-zoom{height:40svh}
+.album-zoom svg{position:absolute;bottom:8px;right:8px;background:#fff9e8;padding:6px;box-sizing:content-box}
+.album figcaption,.album-links,.album summary{font-size:14px;flex-wrap:wrap}
+.album-links,.album-count{padding:.75em 0}
+.album code{overflow-wrap:anywhere}
+.album summary{cursor:pointer}
+@media(max-width:750px){
+ .album-inner{width:90vw}
+ .album-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:2svh 4vw}
+ .album-print{height:clamp(84px,13svh,150px)}
+ .album-print q{font-size:15px;padding:10px}
+ .album-card small{font-size:11px}
+ .album h2{font-size:26px}
+ .album input{width:45vw;font-size:14px}
+ .album nav{gap:0;justify-content:space-between;font-size:14px}
+ .album nav small{font-size:10px}
+ .album-reader{display:flex;flex-direction:column}
+ .album-zoom{height:30svh}
+ .album h3{font-size:22px}
+ .album footer{font-size:14px}
+}
+#gallery nav small{display:inline;font-size:.76em;color:inherit}
+#gallery nav{padding:0}
+#gallery footer{padding:8px 0 0;flex-direction:row}
+#gallery .album-card small{display:block;margin:0;font-size:clamp(11px,1.1vw,14px)}
+#gallery .album-card strong{font-size:clamp(15px,1.4vw,20px)}
+#gallery .album-reader{align-items:start}
+#gallery .album-info small{color:#8c392a}
+#gallery .album-print img{object-position:50% var(--focus,10%)}
+@media(max-width:750px){#gallery .album-inner{padding:2.4svh 0}#gallery .album-reader{align-items:stretch}#gallery nav{font-size:clamp(12px,3.55vw,15px)}}
+.album header>div{display:flex;align-items:baseline;gap:1em}
+.album header a{font-size:14px;color:#7d331c}
+@media(max-width:750px){.album header>div{display:block}.album header a{font-size:12px}.album header input{align-self:flex-end}}

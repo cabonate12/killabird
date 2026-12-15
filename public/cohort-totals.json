@@ -1,0 +1,27 @@
+{
+  "window": "2026-12-01 至 12-13，北京时间",
+  "sample": "12 月 14–15 日主样本中标为质疑许飞或号召扩散的微博账号，含涉及其粉丝或合作的批评，按平台账号去重。",
+  "events": 112,
+  "all": {
+    "total": 86,
+    "topic": 42,
+    "additionalOriginal": 12,
+    "additionalOwnWords": 6,
+    "either": 60,
+    "noMatch": 26
+  },
+  "selectedPoliticalExamples": {
+    "total": 17,
+    "topic": 4,
+    "additionalOriginal": 4,
+    "additionalOwnWords": 2,
+    "either": 10,
+    "noMatch": 7
+  },
+  "notes": [
+    "厉娜超话项只收本人非转发且带原生超话标记的帖，含打卡。",
+    "另计至少一次明确声援、维护、推荐、公开投票或应援，区分原创与转发自写文字，去掉引用。",
+    "不以单纯提及、批评许飞或活动签到推定粉籍。不同平台不做身份合并。",
+    "补查按账号搜厉娜并取首屏，另核本地缓存。未检出不能当作没有历史。"
+  ]
+}
